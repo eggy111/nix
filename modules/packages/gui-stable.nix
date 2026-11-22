@@ -14,7 +14,8 @@
         config = lib.mkIf config.custom.gui-stable.enable {
 
                 environment.systemPackages = with pkgs-stable; [
-                        zotero
+                        #zotero
+                        cmatrix # test lol
                 ];
         };
 }

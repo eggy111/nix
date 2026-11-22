@@ -9,6 +9,12 @@
                                 viAlias = true;
                                 vimAlias = true;
                                 globals.mapleader = " ";
+                                options = {
+                                        tabstop = 2;
+                                        shiftwidth = 2;
+                                        softtabstop = 2;
+                                        expandtab = true;
+                                };
                                 lsp = {
                                         enable = true;
                                         formatOnSave = true;

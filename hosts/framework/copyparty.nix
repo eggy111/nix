@@ -23,6 +23,7 @@
                         ];
                         no-reload = true;
                         ignored-flag = false;
+                        theme = 2;
                 };
                 accounts = {
                         eggy.passwordFile = config.sops.secrets.framework_copyparty_password.path;

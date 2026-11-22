@@ -40,7 +40,7 @@
                         thunderbird # mail client
                         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
                         drawy # whiteboard
-
+                        #                        zotero
                         wayscriber # on screen annotations
                         #misc
                         dos2unix # girl i dont even know what this is
