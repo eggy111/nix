@@ -12,7 +12,7 @@
         };
 
         config = lib.mkIf config.custom.copyparty.enable {
-                networking.firewall.allowedTCPPortRanges = [
+                networking.firewall.allowedTCPPorts = [
                         3210
                         3211
                 ];
