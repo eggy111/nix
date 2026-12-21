@@ -1,75 +1,80 @@
 # /hosts/framework/configuration.nix
 
 {
-        pkgs,
-        lib,
-        inputs,
-        ...
+  pkgs,
+  lib,
+  inputs,
+  ...
 }:
 
 {
-        imports = [
-                ./glance.nix
-                ./copyparty.nix
-                ./kiki.nix
-        ];
-        custom = {
-                steam.enable = true;
-                framework.enable = true;
-                discord.enable = true;
-                minecraft.enable = false;
-                #                i2p.enable = false;
-                bluetooth.enable = true;
-                gui-stable.enable = true;
-                sops.enable = true;
-        };
-        nix.settings.warn-dirty = false;
+  imports = [
+    ./glance.nix
+    ./copyparty.nix
+    ./kiki.nix
+  ];
+  custom = {
+    steam.enable = true;
+    framework.enable = true;
+    discord.enable = true;
+    minecraft.enable = false;
+    #                i2p.enable = false;
+    bluetooth.enable = true;
+    gui-stable.enable = true;
+    sops.enable = true;
+  };
+  nix.settings.warn-dirty = false;
 
-        # Bootloader.
-        boot.loader.systemd-boot.enable = true;
-        boot.loader.efi.canTouchEfiVariables = true;
+  # Bootloader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
-        # programs.niri.enable = true;
-        networking.hostName = "framework"; # Define your hostname.
+  # programs.niri.enable = true;
+  networking.hostName = "framework"; # Define your hostname.
 
-        # Enable networking
-        networking.networkmanager.enable = true;
+  # Enable networking
+  networking.networkmanager.enable = true;
 
-        #security.pam.services.hyprlock = { };
+  #security.pam.services.hyprlock = { };
 
-        # Enable CUPS to print documents.
-        services.printing.enable = true;
+  systemd.user.services.xdg-desktop-portal-wlr.environment = {
+    WAYLAND_DISPLAY = "wayland-1";
+    XDG_CURRENT_DESKTOP = "sway";
+  };
 
-        security.wrappers.Hyprland.enable = lib.mkForce false; # temp fix bc hyprland is being annoying and only office wont launch
+  # Enable CUPS to print documents.
+  services.printing.enable = true;
 
-        fonts.packages = with pkgs; [
-                liberation_ttf_v1
-        ];
-        environment.systemPackages = with pkgs; [
-                liberation_ttf_v1
-                tlrc
-                frogmouth
-                anki
-                forge-mtg
-                pinta
-                # quickshell
-                # inputs.meowdo.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ];
-        virtualisation.waydroid.enable = true;
+  security.wrappers.Hyprland.enable = lib.mkForce false; # temp fix bc hyprland is being annoying and only office wont launch
 
-        # programs.zsh.enable = true; # enables zsh shell
-        programs.fish.enable = true; # enables the fish shell
+  fonts.packages = with pkgs; [
+    liberation_ttf_v1
+  ];
+  environment.systemPackages = with pkgs; [
+    liberation_ttf_v1
+    tlrc
+    frogmouth
+    anki
+    forge-mtg
+    pinta
+    # quickshell
+    # inputs.meowdo.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+  virtualisation.waydroid.enable = true;
 
-        programs.ladybird.enable = false;
+  # programs.zsh.enable = true; # enables zsh shell
+  programs.fish.enable = true; # enables the fish shell
 
-        programs.firefox.enable = true; # Install Firefox
+  programs.ladybird.enable = false;
 
-        # Enable the OpenSSH daemon.
-        services.openssh.enable = true;
+  programs.firefox.enable = true; # Install Firefox
 
-        powerManagement.enable = true;
-        powerManagement.powertop.enable = true;
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
 
-        system.stateVersion = "24.05"; # Did you read the comment?
+  powerManagement.enable = true;
+  powerManagement.powertop.enable = true;
+
+  system.stateVersion = "24.05"; # Did you read the comment?
 
 }

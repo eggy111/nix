@@ -28,7 +28,10 @@
           # "custom/waybar-mpris"
           "custom/focal"
         ];
-        modules-center = [ "hyprland/workspaces" ];
+        modules-center = [
+          "niri/workspaces"
+          "hyprland/workspaces"
+        ];
         modules-right = [
           "bluetooth"
           "mpd"
@@ -228,7 +231,7 @@
         "custom/power" = {
           format = "⏻ ";
           tooltip = false;
-          on-click = ''rofi -show power-menu -modi power-menu:~/.config/rofi/rofi-power-menu -theme Paper -theme-str 'window {width: 8em;} listview {lines: 6;}' '';
+          on-click = "rofi -show power-menu -modi power-menu:~/.config/rofi/rofi-power-menu -theme Paper -theme-str 'window {width: 8em;} listview {lines: 6;}' ";
         };
 
         idle_inhibitor = {
