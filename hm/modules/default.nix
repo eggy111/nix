@@ -9,6 +9,7 @@
     ./hypr
     # ./nvim/nvim.nix
     ./waybar
+    ./niri
     # ./yazi.nix
   ];
 }

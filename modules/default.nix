@@ -26,7 +26,6 @@
 
   security.pam.services.hyprlock = { };
 
-
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ]; # sets nixpkgs to follow it as defined in flake.nix
 
   # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant
