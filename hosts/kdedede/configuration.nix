@@ -22,6 +22,7 @@
     hyprland.enable = false;
     # kavita.enable = true;
     gui.enable = false;
+    gitea.enable = true;
     zfs-dedede.enable = true;
     immich.enable = false;
     arr.enable = true;
